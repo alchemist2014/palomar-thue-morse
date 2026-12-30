@@ -46,3 +46,5 @@ The proof and its Lean formalization were produced by Claude Opus 5.5 (`claude-o
 running in Claude Code, directed by Jamar Johnson (GitHub alchemist2014), on 2026-11-29.
 The author directed the work; the Lean build and the axioms were checked by automated tools.
 Correctness rests on the Lean kernel check, not on the model.
+
+Paper: https://alchemist2014.github.io/papers/the-sign-of-4n-2-4n-for-the-reduced/ (DOI: https://doi.org/10.5281/zenodo.24652304)
