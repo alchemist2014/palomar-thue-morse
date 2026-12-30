@@ -43,18 +43,19 @@ def lh : ℕ → ℕ × ℕ
       ((n + 2) - (lh ((n + 2) / 2 + 1)).2, (n + 2) - (lh ((n + 2) / 2)).1)
 decreasing_by all_goals omega
 
-
 /-- The set of letter-change counts of factors with L edges. -/
 def A (L : ℕ) : Set ℕ := {a | ∃ s, alt L s = a}
 
 /-- The factor of length L starting at position s. -/
+def factor (L s : ℕ) : List Bool := (List.range L).map (fun i => tm (s + i))
 
 /-- Run reduction: collapse each maximal run of equal letters to one letter. -/
+def red (w : List Bool) : List Bool := w.destutter (· ≠ ·)
 
+/-- Reduced abelian complexity (Campbell–Currie–Rampersad): the number of classes of length-L factors,
 where v ~ w iff red v is a rearrangement of red w, i.e. they have the same multiset. -/
 noncomputable def rho (L : ℕ) : ℕ :=
   Set.ncard (Set.range (fun s => ((red (factor L s) : List Bool) : Multiset Bool)))
-
 
 /-- Alternating word of length r starting with b. -/
 def alw : Bool → ℕ → List Bool
