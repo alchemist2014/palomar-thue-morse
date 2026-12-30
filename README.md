@@ -1,5 +1,7 @@
 # The sign of rho(4n+2) - rho(4n) for the reduced abelian complexity of the Thue-Morse word
 
+Formal verification overview: https://alchemist2014.github.io/verification.html (no manuscript page yet)
+
 A Lean 4 formalization of the results on the reduced abelian complexity rho of the Thue-Morse
 word. Campbell, Currie and Rampersad (arXiv:2509.16034, Section 3) leave the sign of
 rho(4n+2) - rho(4n) as an open problem. The file `Solution.lean` proves that for n >= 1
