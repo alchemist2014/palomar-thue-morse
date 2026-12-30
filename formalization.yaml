@@ -32,13 +32,13 @@ sources:
     type: paper
     relationship: background
     note: "Section 3 defines the reduced abelian complexity rho of the Thue-Morse word and leaves the sign of rho(4n+2) - rho(4n) as an open problem."
-  - title: "trureturing: Library/Words/campbell2025reduced.md"
+  - title: "trureturing: ThueMorseReducedAbelianRecurrence.lean"
     authors:
       - the-omega-institute/trureturing
-    id: https://github.com/the-omega-institute/trureturing
+    id: https://github.com/the-omega-institute/trureturing/blob/745d2987/D5/S1/Words/Complexity/ThueMorseReducedAbelianRecurrence.lean
     type: web discussion
     relationship: background
-    note: "States the absolute-value form of equation (11) and the odd-index recurrence rho(2n+1) = rho(n+1), and notes unboundedness without a kernel check."
+    note: "Kernel-checked Lean proof of the signed difference and both even recurrence branches (commit 745d2987, 2026-12-11, theorem reducedAbelianComplexity_even_recurrence_and_signed_difference), with the interval and weighted-counting lemmas; the earlier module Library/Words/campbell2025reduced.md gave the absolute-value form, the odd-index recurrence and unboundedness."
 
 status:
   scope: "Formalizes the sign rule, closed form, recursion and unboundedness of rho, plus the interval statement alternations_eq_Icc and rho_succ; no sorry in the Solution. The 2-regularity consequence stated in the earlier manuscript is not formalized."
@@ -127,9 +127,10 @@ fidelity:
   divergences: "None: the Lean statements follow the definitions of rho, lo and hi used in the paper (rho as the number of distinct multisets of run-reduced factors). The 2-regularity consequence stated in the earlier manuscript is not formalized."
 
 review:
-  status: "author-verified"
-  reviewers: []
-  notes: "The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound. No independent human review was performed before submission."
+  status: "agent-reviewed"
+  reviewers:
+    - "Hermes Agent subagent (independent statement check)"
+  notes: "A separate helper compared the seven Challenge statements with the Solution statements and with the source (IS-MM-redab-tm, Campbell-Currie-Rampersad arXiv:2509.16034) and reported PASS on statements, definitions, build and axioms (2026-12-30); it found the prior-work note outdated, which is fixed here. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound. No human review was performed before submission."
 
 alignment:
   namespace: ThueMorseSign
@@ -159,5 +160,10 @@ alignment:
       module: "Solution"
       status: proved
       note: ""
+
+related_formalizations:
+  - id: https://github.com/the-omega-institute/trureturing/blob/745d2987/D5/S1/Words/Complexity/ThueMorseReducedAbelianRecurrence.lean
+    relationship: independent
+    note: "Kernel-checked Lean proof of the signed difference and both even recurrence branches (commit 745d2987, 2026-12-11), with the interval and weighted-counting lemmas; this development does not import it."
 
 acknowledgements: "Campbell, Currie and Rampersad for the problem; Machina Mathematica and Korea Superintelligence Labs (Ideosphere) for the earlier manuscript; the-omega-institute/trureturing for earlier partial results."
